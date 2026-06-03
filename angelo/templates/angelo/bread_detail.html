@@ -1,0 +1,63 @@
+{% extends "angelo/base.html" %}
+
+{% load static %}
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'angelo/css/bread_detail.css' %}">
+{% endblock %}
+
+{% block title %}
+    {{ bread.title }} · Angelo Brot
+{% endblock %}
+
+{% block content %}
+
+<section class="bread-detail-hero">
+
+    {% if bread.image %}
+        <div class="bread-detail-image">
+            <img src="{{ bread.image.url }}" alt="{{ bread.title }}">
+        </div>
+    {% endif %}
+
+    <div class="bread-detail-intro">
+        <p class="eyebrow">Angelos Brot</p>
+        <h1>{{ bread.title }}</h1>
+
+        {% if bread.intro %}
+            <p>{{ bread.intro }}</p>
+        {% endif %}
+    </div>
+
+</section>
+
+<section class="bread-sections">
+
+    {% for section in bread.sections.all %}
+        <article class="bread-info-section {% cycle 'image-left' 'image-right' %}">
+
+            {% if section.image %}
+                <div class="bread-info-image">
+                    <img src="{{ section.image.url }}" alt="{{ section.title }}">
+                </div>
+            {% endif %}
+
+            <div class="bread-info-text">
+                {% if section.title %}
+                    <h2>{{ section.title }}</h2>
+                {% endif %}
+
+                {% if section.paragraph %}
+                    <p>{{ section.paragraph }}</p>
+                {% endif %}
+            </div>
+
+        </article>
+    {% empty %}
+        <p class="empty-note">
+            Für dieses Brot sind noch keine weiteren Details eingetragen.
+        </p>
+    {% endfor %}
+
+</section>
+
+{% endblock %}

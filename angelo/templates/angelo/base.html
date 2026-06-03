@@ -1,0 +1,112 @@
+{% load static %}
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Angelo Brot{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'angelo/css/style.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <a href="{% url 'home' %}" class="top-banner">
+        <img src="{% static 'angelo/images/breadbanner.png' %}" alt="Angelo Brot">
+    </a>
+    
+
+    <nav class="navbar">
+
+        <div class="nav-links" id="navLinks">
+            <a href="{% url 'home' %}">Home</a>
+
+            {% for bread in bread_types %}
+                <a href="{% url 'bread_detail' bread.slug %}">
+                    {{ bread.title }}
+                </a>
+            {% endfor %}
+        </div>
+
+        <button class="hamburger" id="hamburgerBtn" aria-label="Navigation öffnen">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu"></div>
+
+</header>
+
+<main class="main-content">
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+    <div class="footer-inner">
+        <h3>Angelo Brot</h3>
+        <p>Handwerklich gebackenes Brot, Backkurse und Märkte.</p>
+        <p class="footer-copy">© {% now "Y" %} Angelo Brot</p>
+    </div>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const nav = document.getElementById("navLinks");
+    const menu = document.getElementById("mobileMenu");
+    const button = document.getElementById("hamburgerBtn");
+    const navbar = document.querySelector(".navbar");
+
+    const links = Array.from(nav.querySelectorAll("a"));
+
+    function distributeLinks() {
+        menu.innerHTML = "";
+        menu.classList.remove("active");
+
+        links.forEach(link => {
+            link.classList.remove("is-hidden");
+        });
+
+        const availableWidth = navbar.clientWidth - 70;
+        let usedWidth = 0;
+
+        links.forEach((link, index) => {
+            const linkWidth = link.offsetWidth + 28;
+            const keepVisible = index < 2;
+
+            if (!keepVisible && usedWidth + linkWidth > availableWidth) {
+                link.classList.add("is-hidden");
+                menu.appendChild(link.cloneNode(true));
+            } else {
+                usedWidth += linkWidth;
+            }
+        });
+
+        if (menu.children.length > 0) {
+            button.classList.add("is-visible");
+        } else {
+            button.classList.remove("is-visible");
+        }
+    }
+
+    button.addEventListener("click", function () {
+        menu.classList.toggle("active");
+    });
+
+    distributeLinks();
+    window.addEventListener("resize", distributeLinks);
+});
+</script>
+
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>

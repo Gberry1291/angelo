@@ -1,0 +1,72 @@
+{% extends "angelo/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<section class="intro-section">
+    <p class="eyebrow">Sauerteig · Holzofen · Handwerk</p>
+    <h1>Brot mit Kruste, Zeit und Charakter.</h1>
+    <p>
+        Gebacken mit Ruhe, natürlichen Zutaten und viel Handarbeit.
+        Hier finden Sie aktuelle Märkte, Backkurse und Angelos Brote.
+    </p>
+</section>
+
+<section class="home-section events-section">
+    <div class="section-heading">
+        <p class="eyebrow">Unterwegs</p>
+        <h2>Kurse & Märkte</h2>
+    </div>
+
+    <div class="event-grid">
+        {% for event in events %}
+            <article class="event-card">
+                {% if event.image %}
+                    <img src="{{ event.image.url }}" alt="{{ event.title }}">
+                {% endif %}
+
+                <div class="event-card-body">
+                    <p class="event-date">{{ event.date|date:"d. F Y" }}</p>
+                    <h3>{{ event.title }}</h3>
+
+                    {% if event.location %}
+                        <p class="event-location">{{ event.location }}</p>
+                    {% endif %}
+
+                    {% if event.description %}
+                        <p>{{ event.description }}</p>
+                    {% endif %}
+                </div>
+            </article>
+        {% empty %}
+            <p>Aktuell sind keine Termine eingetragen.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="home-section">
+    <div class="section-heading">
+        <p class="eyebrow">Sortiment</p>
+        <h2>Unsere Brote</h2>
+    </div>
+
+    <div class="bread-gallery">
+        {% for bread in bread_types %}
+            <a href="{% url 'bread_detail' bread.slug %}" class="bread-photo-card">
+
+                {% if bread.image %}
+                    <img src="{{ bread.image.url }}" alt="{{ bread.title }}">
+                {% endif %}
+
+                <div class="bread-photo-overlay">
+                    <span>{{ bread.title }}</span>
+                </div>
+
+            </a>
+        {% empty %}
+            <p>Es sind noch keine Brote eingetragen.</p>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

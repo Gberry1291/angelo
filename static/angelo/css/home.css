@@ -1,0 +1,29 @@
+:root {
+  --bodycolor: white;
+  --logocolor: #752EE3;
+  --textmain:#000000;
+}
+body{
+  position: absolute;
+  margin: 0%;
+  box-sizing: border-box;
+  padding:0px;
+  left:0px;
+  top:0px;
+  font-size: 100%;
+  height: 100%;
+  width:100%;
+  background-color: var(--bodycolor);
+  color:var(--textmain);
+}
+@media screen and (min-width: 900px) {
+  body {
+    --widtha:calc(100vw - 900px);
+    margin-left: calc(var(--widtha) / 2);
+    max-width: 900px;
+  }
+}
+.fullfill{
+  height:100%;
+  width:100%;
+}

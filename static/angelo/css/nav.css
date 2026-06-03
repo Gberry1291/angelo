@@ -1,0 +1,28 @@
+.bannerhouse{
+  position: relative;
+  height: 15%;
+  aspect-ratio:3/1;
+  margin-left: auto;
+  margin-right: auto;
+}
+.banner{
+  background-image: url("pics/Skills-in-the-Kitchen.png");
+  background-size: contain;
+}
+.drophouse{
+  position: relative;
+  height:11%;
+  width:96%;
+  margin-left: 2%;
+  margin-top:2%;
+  margin-bottom:2%;
+  border-bottom: 2px solid black;
+  border-top: 2px solid black;
+  display: flex;
+}
+.dropicon{
+  height:80%;
+  aspect-ratio:1/1;
+  background-color: black;
+  margin:auto;
+}
