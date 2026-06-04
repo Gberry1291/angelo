@@ -44,10 +44,31 @@ class BreadSection(models.Model):
 
 class Event(models.Model):
     title = models.CharField(max_length=160)
-    image = models.ImageField(upload_to="events/", blank=True, null=True)
+
+    image = models.ImageField(
+        upload_to="events/",
+        blank=True,
+        null=True
+    )
+
     date = models.DateField()
-    location = models.CharField(max_length=160, blank=True)
+
+    start_time = models.TimeField(
+        blank=True,
+        null=True
+    )
+
+    location = models.CharField(
+        max_length=160,
+        blank=True
+    )
+
     description = models.TextField(blank=True)
+
+    additional_info = models.TextField(
+        blank=True
+    )
+
     is_published = models.BooleanField(default=True)
 
     class Meta:

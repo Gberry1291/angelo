@@ -20,7 +20,7 @@
 
     <div class="event-grid">
         {% for event in events %}
-            <article class="event-card">
+            <a href="{% url 'event_detail' event.pk %}" class="event-card">
                 {% if event.image %}
                     <img src="{{ event.image.url }}" alt="{{ event.title }}">
                 {% endif %}
@@ -37,7 +37,7 @@
                         <p>{{ event.description }}</p>
                     {% endif %}
                 </div>
-            </article>
+            </a>
         {% empty %}
             <p>Aktuell sind keine Termine eingetragen.</p>
         {% endfor %}

@@ -13,12 +13,13 @@
 }
 
 body {
-    margin: 0;
+    margin: 0 auto;
     background:
         radial-gradient(circle at 20% 10%, rgba(255,255,255,0.45), transparent 28%),
         linear-gradient(180deg, #ead8bf 0%, #f4e7d4 45%, #ead6bd 100%);
     color: var(--text);
     font-family: Georgia, "Times New Roman", serif;
+    max-width: 1100px;
 }
 
 .hero-banner {
@@ -94,13 +95,15 @@ body {
 
 .bread-gallery {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(240px, 320px));
     gap: 22px;
+    justify-content: center;
 }
 
 .bread-photo-card {
     position: relative;
-    min-height: 260px;
+    width: 100%;
+    min-height: 240px;
     border-radius: 28px;
     overflow: hidden;
     text-decoration: none;
@@ -221,16 +224,18 @@ body {
 .site-header {
     top: 0;
     z-index: 1000;
-    background: rgba(247,241,232,0.96);
+    /* background: rgba(247,241,232,0.96); */
+    background-color:#FCF1DF;
     backdrop-filter: blur(12px);
     border-bottom: 1px solid rgba(0,0,0,0.08);
 }
 .top-banner {
     display: block;
     width: min(700px, calc(100% - 32px));
-    margin: 20px auto 0;
+    margin: 0 auto 0;
     border-radius: 26px;
     overflow: hidden;
+    background-color:#FCF1DF;
 }
 
 .top-banner img {
@@ -239,14 +244,15 @@ body {
     display: block;
 }
 .navbar {
-    width: min(1180px, calc(100% - 32px));
+    /* width: min(1180px, calc(100% - 32px)); */
+    width: 100%;
     margin: 0 auto;
     height: 72px;
-
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 24px;
+    background-color:var(--flour);
 }
 
 .site-logo {
@@ -330,12 +336,10 @@ body {
 @media (max-width: 700px) {
     .top-banner {
         width: calc(100% - 20px);
-        margin-top: 10px;
         border-radius: 18px;
     }
 
     .navbar {
-        width: calc(100% - 20px);
         height: 64px;
     }
 

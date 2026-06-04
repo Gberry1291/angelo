@@ -24,3 +24,17 @@ def bread_detail(request, slug):
         "bread_types": bread_types,
         "bread": bread,
     })
+
+def event_detail(request, pk):
+    event = get_object_or_404(
+        Event,
+        pk=pk,
+        is_published=True
+    )
+
+    bread_types = BreadType.objects.filter(is_published=True)
+
+    return render(request, "angelo/event_detail.html", {
+        "event": event,
+        "bread_types": bread_types,
+    })

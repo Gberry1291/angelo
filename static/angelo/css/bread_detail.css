@@ -4,14 +4,17 @@
 
     display: grid;
     grid-template-columns: 0.95fr 1.05fr;
-    gap: 48px;
-    align-items: center;
+    gap: 0;
+    align-items: stretch;
+
+    overflow: hidden;
+    border-radius: 34px;
+
+    box-shadow: 0 22px 55px rgba(67, 35, 16, 0.16);
 }
 
 .bread-detail-image {
-    border-radius: 34px;
     overflow: hidden;
-    box-shadow: 0 22px 55px rgba(67, 35, 16, 0.16);
 }
 
 .bread-detail-image img {
@@ -22,10 +25,12 @@
 }
 
 .bread-detail-intro {
-    padding: 36px;
-    background: rgba(255, 247, 234, 0.72);
-    border: 1px solid var(--border);
-    border-radius: 34px;
+    padding: 44px;
+    background: rgba(255, 247, 234, 0.88);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
 .bread-detail-intro h1 {
@@ -53,8 +58,12 @@
 
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 46px;
-    align-items: center;
+    gap: 0;
+    align-items: stretch;
+
+    overflow: hidden;
+    border-radius: 30px;
+    box-shadow: 0 18px 44px rgba(67, 35, 16, 0.13);
 }
 
 .bread-info-section.image-right .bread-info-image {
@@ -62,9 +71,7 @@
 }
 
 .bread-info-image {
-    border-radius: 30px;
     overflow: hidden;
-    box-shadow: 0 18px 44px rgba(67, 35, 16, 0.13);
 }
 
 .bread-info-image img {
@@ -75,10 +82,12 @@
 }
 
 .bread-info-text {
-    padding: 34px;
-    background: rgba(255, 247, 234, 0.62);
-    border: 1px solid var(--border);
-    border-radius: 30px;
+    padding: 40px;
+    background: rgba(255, 247, 234, 0.88);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
 .bread-info-text h2 {
