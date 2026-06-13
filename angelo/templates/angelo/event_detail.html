@@ -8,6 +8,9 @@
 {% block title %}
     {{ event.title }} · Angelo Brot
 {% endblock %}
+{% block meta_description %}{{ event.description|default:"Informationen über die Veranstaltung von Angelo." }}{% endblock %}
+{% block og_title %}{{ event.title }} · Angelo Brot{% endblock %}
+{% block og_description %}{{ event.description|default:"Informationen über die Veranstaltung von Angelo." }}{% endblock %}
 
 {% block content %}
 

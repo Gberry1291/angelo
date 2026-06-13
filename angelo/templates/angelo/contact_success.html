@@ -1,0 +1,26 @@
+{% extends "angelo/base.html" %}
+{% load static %}
+
+{% block title %}
+    Nachricht gesendet · Angelo Brot
+{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'angelo/css/contact.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="contact-success">
+    <p class="eyebrow">Danke</p>
+    <h1>Ihre Nachricht wurde gesendet.</h1>
+    <p>
+        Angelo meldet sich so bald wie möglich zurück.
+    </p>
+
+    <a href="{% url 'home' %}" class="contact-button">
+        Zur Startseite
+    </a>
+</section>
+
+{% endblock %}

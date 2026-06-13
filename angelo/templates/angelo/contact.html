@@ -1,0 +1,75 @@
+{% extends "angelo/base.html" %}
+{% load static %}
+
+{% block title %}
+    Kontakt · Angelo Brot
+{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'angelo/css/contact.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="contact-page">
+
+    <div class="contact-info">
+        <p class="eyebrow">Kontakt</p>
+        <h1>Fragen zu Brot, Kursen oder Märkten?</h1>
+        <p>
+            Schreiben Sie eine Nachricht. Für Bestellungen,
+            Kursanfragen oder Informationen zu kommenden Märkten.
+        </p>
+
+        <div class="contact-note">
+            <strong>Hinweis</strong>
+            <span>
+                Bitte geben Sie bei Kursanfragen das gewünschte Datum
+                oder den Anlass an.
+            </span>
+        </div>
+    </div>
+
+    <form method="post" class="contact-form">
+        {% csrf_token %}
+
+        <div class="honey-field">
+            <label for="{{ form.website.id_for_label }}">
+                Website
+            </label>
+
+            {{ form.website }}
+        </div>
+
+        <div class="form-field">
+            <label for="{{ form.name.id_for_label }}">Name</label>
+            {{ form.name }}
+            {{ form.name.errors }}
+        </div>
+
+        <div class="form-field">
+            <label for="{{ form.email.id_for_label }}">E-Mail</label>
+            {{ form.email }}
+            {{ form.email.errors }}
+        </div>
+
+        <div class="form-field">
+            <label for="{{ form.subject.id_for_label }}">Betreff</label>
+            {{ form.subject }}
+            {{ form.subject.errors }}
+        </div>
+
+        <div class="form-field">
+            <label for="{{ form.message.id_for_label }}">Nachricht</label>
+            {{ form.message }}
+            {{ form.message.errors }}
+        </div>
+
+        <button type="submit" class="contact-button">
+            Nachricht senden
+        </button>
+    </form>
+
+</section>
+
+{% endblock %}

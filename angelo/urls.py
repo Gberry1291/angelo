@@ -10,6 +10,8 @@ urlpatterns = [
     path("", views.home, name="home"),
     path("bread/<slug:slug>/", views.bread_detail, name="bread_detail"),
     path("events/<int:pk>/", views.event_detail, name="event_detail"),
+    path("kontakt/", views.contact, name="contact"),
+    path("kontakt/danke/", views.contact_success, name="contact_success"),
 ]
 
 if settings.DEBUG:

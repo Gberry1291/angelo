@@ -1,7 +1,5 @@
 {% load static %}
 
-{% load static %}
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -11,6 +9,18 @@
 
     <link rel="stylesheet" href="{% static 'angelo/css/style.css' %}">
     {% block extra_css %}{% endblock %}
+
+    <meta name="description" content="{% block meta_description %}Handgemachtes Brot, Backkurse und Märkte von Angelo.{% endblock %}">
+
+    <meta property="og:title" content="{% block og_title %}Angelo Brot{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}Handgemachtes Brot, Backkurse und Märkte von Angelo.{% endblock %}">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="{% static 'angelo/images/social-preview.jpg' %}">
+
+    <link rel="icon" href="{% static 'angelo/images/breadfavicon.png' %}">
+
+    <meta name="theme-color" content="#FCF1DF">
+
 </head>
 
 <body>
@@ -25,13 +35,13 @@
     <nav class="navbar">
 
         <div class="nav-links" id="navLinks">
-            <a href="{% url 'home' %}">Home</a>
-
             {% for bread in bread_types %}
                 <a href="{% url 'bread_detail' bread.slug %}">
                     {{ bread.title }}
                 </a>
             {% endfor %}
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'contact' %}">Kontakt</a>
         </div>
 
         <button class="hamburger" id="hamburgerBtn" aria-label="Navigation öffnen">
@@ -51,11 +61,24 @@
 </main>
 
 <footer class="site-footer">
+
     <div class="footer-inner">
-        <h3>Angelo Brot</h3>
-        <p>Handwerklich gebackenes Brot, Backkurse und Märkte.</p>
-        <p class="footer-copy">© {% now "Y" %} Angelo Brot</p>
+
+        <p class="footer-script">
+            Mit Liebe gebacken.
+        </p>
+
+        <div class="footer-links">
+            <a href="{% url 'home' %}">Startseite</a>
+            <a href="{% url 'contact' %}">Kontakt</a>
+        </div>
+
+        <p class="footer-copy">
+            © {% now "Y" %} Angelo Brot
+        </p>
+
     </div>
+
 </footer>
 
 <script>
@@ -91,9 +114,9 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
         if (menu.children.length > 0) {
-            button.classList.add("is-visible");
+            button.style.display = "block";
         } else {
-            button.classList.remove("is-visible");
+            button.style.display = "none";
         }
     }
 

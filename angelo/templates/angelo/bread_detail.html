@@ -5,9 +5,10 @@
     <link rel="stylesheet" href="{% static 'angelo/css/bread_detail.css' %}">
 {% endblock %}
 
-{% block title %}
-    {{ bread.title }} · Angelo Brot
-{% endblock %}
+{% block title %}{{ bread.title }} · Angelo Brot{% endblock %}
+{% block meta_description %}{{ bread.intro|default:"Handgemachtes Brot von Angelo." }}{% endblock %}
+{% block og_title %}{{ bread.title }} · Angelo Brot{% endblock %}
+{% block og_description %}{{ bread.intro|default:"Handgemachtes Brot von Angelo." }}{% endblock %}
 
 {% block content %}
 

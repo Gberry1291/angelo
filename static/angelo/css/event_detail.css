@@ -1,6 +1,6 @@
 .event-hero {
     width: min(980px, calc(100% - 36px));
-    margin: 70px auto 90px;
+    margin: 40px auto 30px;
 
     display: grid;
     grid-template-columns: 1fr 1fr;
